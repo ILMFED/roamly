@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="漫游志 ROAMLY — 填写目的地、日期、预算与偏好，生成包含预算、行程、地图和天气的可拖动旅行手账。"
+    />
+    <meta name="theme-color" content="#f5efe4" />
+    <title>漫游志 ROAMLY · AI 旅行规划工作台</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/styles.css?v=0.1.2" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.2" />
+        <path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z" />
+        <path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M4.5 12h15" />
+        <path d="m13 5.5 6.5 6.5L13 18.5" />
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="M19.5 12h-15" />
+        <path d="M11 5.5 4.5 12 11 18.5" />
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7" />
+        <path d="M8 7h9v9" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-up" viewBox="0 0 24 24">
+        <path d="m6 15 6-6 6 6" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2.5" />
+        <path d="M8 3v4M16 3v4M3 10h18" />
+        <path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" stroke-width="2.2" />
+      </symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24">
+        <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 18.5v-11Z" />
+        <path d="M4 8h15.5" />
+        <path d="M16 13.2h5v3.6h-5a1.8 1.8 0 1 1 0-3.6Z" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M16.5 20.5v-1.8a3.7 3.7 0 0 0-3.7-3.7H7.2a3.7 3.7 0 0 0-3.7 3.7v1.8" />
+        <circle cx="10" cy="7.6" r="3.6" />
+        <path d="M20.5 20.5v-1.8a3.7 3.7 0 0 0-2.8-3.6M15.4 4.2a3.6 3.6 0 0 1 0 6.9" />
+      </symbol>
+      <symbol id="i-train" viewBox="0 0 24 24">
+        <rect x="5" y="3" width="14" height="14" rx="3" />
+        <path d="M5 11h14M9 3v8M15 3v8" />
+        <path d="m8 21 2-4M16 21l-2-4M6 17h12" />
+        <circle cx="9" cy="14" r=".7" fill="currentColor" stroke="none" />
+        <circle cx="15" cy="14" r=".7" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24">
+        <path d="M21 3 3.8 9.7c-.9.4-.9 1.6 0 2l5.4 2.2 2.2 5.4c.4.9 1.6.9 2 0L21 3Z" />
+        <path d="m9.2 13.9 4.9-4.9" />
+      </symbol>
+      <symbol id="i-car" viewBox="0 0 24 24">
+        <path d="M4.5 16.5v2.2M19.5 16.5v2.2M3.5 16.5h17v-4.2l-2-5.1a2 2 0 0 0-1.9-1.3H7.4a2 2 0 0 0-1.9 1.3l-2 5.1v4.2Z" />
+        <path d="M5 11.8h14" />
+        <circle cx="7.4" cy="14" r=".8" fill="currentColor" stroke="none" />
+        <circle cx="16.6" cy="14" r=".8" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-bus" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="16" height="15" rx="2.6" />
+        <path d="M4 10h16M8 18v2M16 18v2M4 15h16" />
+        <circle cx="8" cy="13" r=".8" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="13" r=".8" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-bed" viewBox="0 0 24 24">
+        <path d="M3 19V7M3 15h18v4M3 12.5h18V19" />
+        <path d="M6 12.5V9h6v3.5" />
+        <circle cx="8" cy="7" r="1.2" />
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="m3.5 10.5 8.5-7 8.5 7" />
+        <path d="M5.5 9.5v10h13v-10M9.5 19.5v-5h5v5" />
+      </symbol>
+      <symbol id="i-building" viewBox="0 0 24 24">
+        <path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V21" />
+        <path d="M15 9h3.5A1.5 1.5 0 0 1 20 10.5V21M2.5 21h19" />
+        <path d="M7 8h2M11 8h2M7 12h2M11 12h2M7 16h2M11 16h2" />
+      </symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8-4.8-1.7 4.8-1.7L12 3Z" />
+        <path d="m19 15 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z" />
+        <path d="m5 3 .5 1.4L7 5l-1.5.6L5 7l-.5-1.4L3 5l1.5-.6L5 3Z" />
+      </symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24">
+        <path d="M20.5 10.2c0 6.3-8.5 10.8-8.5 10.8S3.5 16.5 3.5 10.2a8.5 8.5 0 1 1 17 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z" />
+        <path d="M9 4v14M15 6v14" />
+      </symbol>
+      <symbol id="i-map-off" viewBox="0 0 24 24">
+        <path d="m3 6 6-2 3 1M15 6l6-2v14l-4 1.3M9 20v-8M15 6v8M3 4l18 16" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />
+      </symbol>
+      <symbol id="i-partly" viewBox="0 0 24 24">
+        <path d="M8.5 3.8v2M3.8 8.5h2M5.1 5.1l1.4 1.4M13.2 3.5a5 5 0 0 1 4.6 4.9" />
+        <path d="M8.5 7.2a4.7 4.7 0 0 0-4.7 4.7c0 .4 0 .7.1 1" />
+        <path d="M18.5 20.5h-8a4.5 4.5 0 0 1-.8-8.9 5.7 5.7 0 0 1 10.9 1.4 4.2 4.2 0 0 1-2.1 7.5Z" />
+      </symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24">
+        <path d="M18 19H7a5 5 0 0 1-.9-9.9 6.5 6.5 0 0 1 12.4 1.5A4.2 4.2 0 0 1 18 19Z" />
+      </symbol>
+      <symbol id="i-rain" viewBox="0 0 24 24">
+        <path d="M18 15.5H7a5 5 0 0 1-.9-9.9A6.5 6.5 0 0 1 18.5 7a4.2 4.2 0 0 1-.5 8.5Z" />
+        <path d="m8 18-1 2.5M12 18l-1 2.5M16 18l-1 2.5" />
+      </symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24">
+        <path d="M18 14.5H7a5 5 0 0 1-.9-9.9A6.5 6.5 0 0 1 18.5 6a4.2 4.2 0 0 1-.5 8.5Z" />
+        <path d="M8.5 17.5v3M7.2 18.2l2.6 1.5M9.8 18.2l-2.6 1.5M15.5 17.5v3M14.2 18.2l2.6 1.5M16.8 18.2l-2.6 1.5" />
+      </symbol>
+      <symbol id="i-storm" viewBox="0 0 24 24">
+        <path d="M18 14.5H7a5 5 0 0 1-.9-9.9A6.5 6.5 0 0 1 18.5 6a4.2 4.2 0 0 1-.5 8.5Z" />
+        <path d="m12.5 17-3 4h3l-1 2.5 4-5h-3l1-1.5Z" />
+      </symbol>
+      <symbol id="i-fog" viewBox="0 0 24 24">
+        <path d="M18 10H7a5 5 0 0 1-.9-9.9" opacity=".5" />
+        <path d="M4 13h16M6 17h13M9 21h10" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12M7 10l5 5 5-5" />
+        <path d="M4 19.5h16" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 7v5h-5M4 17v-5h5" />
+        <path d="M6.1 8.2A7 7 0 0 1 19.7 12M4.3 12a7 7 0 0 0 13.6 3.8" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 6.5" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24">
+        <circle cx="9" cy="7" r="1" fill="currentColor" stroke="none" />
+        <circle cx="15" cy="7" r="1" fill="currentColor" stroke="none" />
+        <circle cx="9" cy="12" r="1" fill="currentColor" stroke="none" />
+        <circle cx="15" cy="12" r="1" fill="currentColor" stroke="none" />
+        <circle cx="9" cy="17" r="1" fill="currentColor" stroke="none" />
+        <circle cx="15" cy="17" r="1" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6M20 4l-9 9" />
+        <path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5M12 8h.01" />
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24">
+        <path d="M4 8.5h3l1.4-2h7.2L17 8.5h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z" />
+        <circle cx="12" cy="13.5" r="3.5" />
+      </symbol>
+      <symbol id="i-food" viewBox="0 0 24 24">
+        <path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 3c-1.5 1.7-2 4.1-2 6.5 0 2 .9 3 2 3s2-1 2-3c0-2.4-.5-4.8-2-6.5ZM17 12.5V21" />
+      </symbol>
+      <symbol id="i-tree" viewBox="0 0 24 24">
+        <path d="m12 3 5 6h-3l4 5h-4l3 4H7l3-4H6l4-5H7l5-6Z" />
+        <path d="M12 18v3" />
+      </symbol>
+      <symbol id="i-shopping" viewBox="0 0 24 24">
+        <path d="M5 8h14l-1 13H6L5 8Z" />
+        <path d="M9 9V6.5a3 3 0 0 1 6 0V9" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M20.8 5.8a5.2 5.2 0 0 0-7.4 0L12 7.2l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 22l8.8-8.8a5.2 5.2 0 0 0 0-7.4Z" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+        <path d="m8.5 11.5 2.3 2.3 4.8-5" />
+      </symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24">
+        <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
+        <rect x="7" y="14" width="10" height="7" rx="1" />
+        <path d="M17 11h.01" />
+      </symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24">
+        <path d="M6 2.5h8l4 4V21.5H6V2.5Z" />
+        <path d="M14 2.5v4h4M9 11h6M9 14.5h6M9 18h4" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M14 4l-4 16" />
+      </symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24">
+        <path d="m3 3 8.5.7L21 13.2 13.2 21 3.7 11.5 3 3Z" />
+        <circle cx="8" cy="8" r="1.3" />
+      </symbol>
+      <symbol id="i-wind" viewBox="0 0 24 24">
+        <path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5M3 12h15.5a2.5 2.5 0 1 1-2.5 2.5M3 16h7" />
+      </symbol>
+      <symbol id="i-droplet" viewBox="0 0 24 24">
+        <path d="M12 2.5S5.5 9.2 5.5 14a6.5 6.5 0 0 0 13 0C18.5 9.2 12 2.5 12 2.5Z" />
+      </symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24">
+        <path d="M3 9.5V6a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 6v3.5a2.5 2.5 0 0 0 0 5V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-3.5a2.5 2.5 0 0 0 0-5Z" />
+        <path d="M14 5v2M14 11v2M14 17v2" />
+      </symbol>
+      <symbol id="i-route" viewBox="0 0 24 24">
+        <circle cx="5.5" cy="5.5" r="2.5" />
+        <circle cx="18.5" cy="18.5" r="2.5" />
+        <path d="M8 5.5h4a3 3 0 0 1 3 3v7a3 3 0 0 0 3 3" />
+      </symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="i-image" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <circle cx="8.5" cy="9" r="1.5" />
+        <path d="m3 17 5-5 4 4 3-3 6 6" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4.5" y="10" width="15" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5" />
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <circle cx="8" cy="8" r="4.5" />
+        <path d="m11.2 11.2 8.3 8.3M15.5 15.5l2-2M18 18l2-2" />
+      </symbol>
+      <symbol id="i-coffee" viewBox="0 0 24 24">
+        <path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" />
+        <path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M6 3.5v2M10 3.5v2M14 3.5v2M3 22h16" />
+      </symbol>
+      <symbol id="i-image-off" viewBox="0 0 24 24">
+        <path d="M3 4.5 21 20M5.5 4H20a1 1 0 0 1 1 1v13.5M4 5v15h14.5" />
+        <path d="m4 17 4-4 2.5 2.5" />
+      </symbol>
+      <symbol id="i-mountain" viewBox="0 0 24 24">
+        <path d="m3 19 6-10 4 6 2-3 6 7H3Z" />
+        <circle cx="17.5" cy="5.5" r="2" />
+      </symbol>
+      <symbol id="i-compass-arrow" viewBox="0 0 24 24">
+        <path d="M12 2v20M2 12h20" opacity=".4" />
+        <path d="m12 5 4 7-4 7-4-7 4-7Z" />
+      </symbol>
+    </svg>
+
+    <div id="app">
+      <!-- ============================== LANDING ============================== -->
+      <section id="landingView" class="view landing-view">
+        <header class="site-header">
+          <a class="brand" href="/" aria-label="漫游志首页">
+            <span class="brand-mark"><svg class="icon"><use href="#i-compass"></use></svg></span>
+            <span class="brand-word">
+              <strong>漫游志</strong>
+              <small>ROAMLY</small>
+            </span>
+          </a>
+          <nav class="site-nav" aria-label="主导航">
+            <a href="#howItWorks">旅行工作台</a>
+            <a href="#planForm">开始规划</a>
+          </nav>
+          <button class="status-pill is-checking" id="statusButton" type="button" aria-haspopup="dialog">
+            <span class="status-dot"></span>
+            <span id="statusText">正在检查服务</span>
+          </button>
+        </header>
+
+        <main class="landing-main">
+          <section class="hero-panel">
+            <div class="hero-kicker">
+              <span class="kicker-line"></span>
+              AI 旅行规划工作台
+              <span class="version-chip">v0.1.2</span>
+            </div>
+            <h1 class="hero-title">
+              假期有限，<br />
+              <span class="title-accent">故事可以很长。</span>
+            </h1>
+            <p class="hero-lead">
+              填好目的地、日期和一点点偏好。让天气、景点与预算各就各位，再把这些窗口拖成你喜欢的旅行工作台。
+            </p>
+
+            <div class="hero-art">
+              <img
+                class="hero-art-img"
+                src="/assets/hero-landscape.svg"
+                alt="层叠山峦、落日与一座临水小亭的旅行插画"
+              />
+              <div class="art-label">
+                <span>FIELD NOTE / 01</span>
+                <p>“旅行不是抵达，<br />而是重新看见。”</p>
+              </div>
+              <div class="art-coordinate">
+                <svg class="icon"><use href="#i-compass-arrow"></use></svg>
+                30.25° N · 120.15° E
+              </div>
+              <span class="art-pin art-pin-one"></span>
+              <span class="art-pin art-pin-two"></span>
+            </div>
+
+            <div class="hero-features" id="howItWorks">
+              <div class="feature-item">
+                <span class="feature-num">01</span>
+                <div>
+                  <strong>真实数据打底</strong>
+                  <p>高德景点、实时天气、Unsplash 目的地照片。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-num">02</span>
+                <div>
+                  <strong>AI 编排动线</strong>
+                  <p>按距离、节奏和预算，把每天排得刚刚好。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-num">03</span>
+                <div>
+                  <strong>可拖动的手账</strong>
+                  <p>预算、行程、地图和天气，随手排成你的桌面。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="planner-panel" id="planner">
+            <div class="planner-card">
+              <div class="planner-head">
+                <div>
+                  <span class="eyebrow">TRIP BRIEF / 旅行简报</span>
+                  <h2>把想法交给我</h2>
+                </div>
+                <span class="time-pill">
+                  <svg class="icon"><use href="#i-clock"></use></svg>
+                  约 10 秒
+                </span>
+              </div>
+
+              <form id="planForm" novalidate autocomplete="off">
+                <div class="form-field destination-field" data-field="destination">
+                  <div class="field-label-row">
+                    <label for="destination">目的地</label>
+                    <span class="field-english">DESTINATION</span>
+                  </div>
+                  <div class="input-shell">
+                    <svg class="icon input-icon"><use href="#i-map-pin"></use></svg>
+                    <input
+                      id="destination"
+                      name="destination"
+                      type="text"
+                      maxlength="40"
+                      placeholder="想去哪里？例如：杭州"
+                      autocomplete="off"
+                      required
+                    />
+                    <span class="input-underline"></span>
+                  </div>
+                  <div class="inline-error" id="destinationError"></div>
+                  <div class="city-chips" aria-label="目的地灵感">
+                    <span class="chips-label">灵感</span>
+                    <button type="button" class="text-chip" data-city="杭州">杭州</button>
+                    <button type="button" class="text-chip" data-city="成都">成都</button>
+                    <button type="button" class="text-chip" data-city="西安">西安</button>
+                    <button type="button" class="text-chip" data-city="大理">大理</button>
+                    <button type="button" class="text-chip" data-city="厦门">厦门</button>
+                  </div>
+                </div>
+
+                <div class="form-grid date-grid">
+                  <div class="form-field" data-field="startDate">
+                    <div class="field-label-row">
+                      <label for="startDate">出发</label>
+                      <span class="field-english">FROM</span>
+                    </div>
+                    <div class="input-shell date-shell">
+                      <svg class="icon input-icon"><use href="#i-calendar"></use></svg>
+                      <input id="startDate" name="startDate" type="date" required />
+                    </div>
+                    <div class="inline-error" id="startDateError"></div>
+                  </div>
+                  <div class="form-field" data-field="endDate">
+                    <div class="field-label-row">
+                      <label for="endDate">返回</label>
+                      <span class="field-english">TO</span>
+                    </div>
+                    <div class="input-shell date-shell">
+                      <svg class="icon input-icon"><use href="#i-calendar"></use></svg>
+                      <input id="endDate" name="endDate" type="date" required />
+                    </div>
+                    <div class="inline-error" id="endDateError"></div>
+                  </div>
+                </div>
+                <div class="date-summary" id="dateSummary">
+                  <svg class="icon"><use href="#i-route"></use></svg>
+                  <span>选择日期后，这里会显示行程长度</span>
+                </div>
+
+                <div class="form-grid budget-grid">
+                  <div class="form-field" data-field="budget">
+                    <div class="field-label-row">
+                      <label for="budget">总预算</label>
+                      <span class="field-english">BUDGET · CNY</span>
+                    </div>
+                    <div class="input-shell budget-shell">
+                      <span class="currency">¥</span>
+                      <input
+                        id="budget"
+                        name="budget"
+                        type="number"
+                        min="500"
+                        max="500000"
+                        step="500"
+                        value="8000"
+                        inputmode="numeric"
+                        required
+                      />
+                    </div>
+                    <div class="inline-error" id="budgetError"></div>
+                    <div class="text-chips budget-chips" aria-label="预算快捷选项">
+                      <button type="button" class="text-chip" data-budget="4000">¥4k</button>
+                      <button type="button" class="text-chip is-selected" data-budget="8000">¥8k</button>
+                      <button type="button" class="text-chip" data-budget="15000">¥15k</button>
+                      <button type="button" class="text-chip" data-budget="30000">¥30k</button>
+                    </div>
+                  </div>
+
+                  <div class="form-field" data-field="travelers">
+                    <div class="field-label-row">
+                      <label>同行人数</label>
+                      <span class="field-english">TRAVELERS</span>
+                    </div>
+                    <div class="traveler-stepper">
+                      <button type="button" class="stepper-button" id="travelerMinus" aria-label="减少同行人数">
+                        <svg class="icon"><use href="#i-minus"></use></svg>
+                      </button>
+                      <span class="traveler-value"><strong id="travelerValue">2</strong><small>人</small></span>
+                      <button type="button" class="stepper-button" id="travelerPlus" aria-label="增加同行人数">
+                        <svg class="icon"><use href="#i-plus"></use></svg>
+                      </button>
+                    </div>
+                    <div class="per-person-hint" id="perPersonHint">人均 ¥4,000</div>
+                    <div class="inline-error" id="travelersError"></div>
+                  </div>
+                </div>
+
+                <fieldset class="form-field choice-field" data-field="transport">
+                  <div class="field-label-row">
+                    <legend>交通方式</legend>
+                    <span class="field-english">TRANSPORT</span>
+                  </div>
+                  <div class="option-grid transport-grid">
+                    <label class="option-card">
+                      <input type="radio" name="transport" value="highspeed" checked />
+                      <span class="option-inner">
+                        <svg class="icon"><use href="#i-train"></use></svg>
+                        <span>高铁</span>
+                      </span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="transport" value="flight" />
+                      <span class="option-inner">
+                        <svg class="icon"><use href="#i-plane"></use></svg>
+                        <span>飞机</span>
+                      </span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="transport" value="drive" />
+                      <span class="option-inner">
+                        <svg class="icon"><use href="#i-car"></use></svg>
+                        <span>自驾</span>
+                      </span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="transport" value="bus" />
+                      <span class="option-inner">
+                        <svg class="icon"><use href="#i-bus"></use></svg>
+                        <span>客车</span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="form-field choice-field" data-field="stay">
+                  <div class="field-label-row">
+                    <legend>住宿偏好</legend>
+                    <span class="field-english">STAY</span>
+                  </div>
+                  <div class="option-grid stay-grid">
+                    <label class="option-card">
+                      <input type="radio" name="stay" value="boutique" checked />
+                      <span class="option-inner">
+                        <svg class="icon"><use href="#i-building"></use></svg>
+                        <span>精品酒店</span>
+                      </span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="stay" value="homestay" />
+                      <span class="option-inner">
+                        <svg class="icon"><use href="#i-home"></use></svg>
+                        <span>特色民宿</span>
+                      </span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="stay" value="economy" />
+                      <span class="option-inner">
+                        <svg class="icon"><use href="#i-bed"></use></svg>
+                        <span>经济酒店</span>
+                      </span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="stay" value="resort" />
+                      <span class="option-inner">
+                        <svg class="icon"><use href="#i-coffee"></use></svg>
+                        <span>度假酒店</span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="form-field interests-field" data-field="interests">
+                  <div class="field-label-row">
+                    <legend>旅行兴趣</legend>
+                    <span class="field-english">一点点偏好会让行程更准</span>
+                  </div>
+                  <div class="interest-chips">
+                    <label class="check-chip">
+                      <input type="checkbox" name="interests" value="food" checked />
+                      <span>美食</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="interests" value="culture" checked />
+                      <span>人文历史</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="interests" value="nature" />
+                      <span>自然风光</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="interests" value="photo" />
+                      <span>摄影</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="interests" value="family" />
+                      <span>亲子</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="interests" value="nightlife" />
+                      <span>夜生活</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="pace-row">
+                  <span class="pace-label">行程节奏</span>
+                  <div class="segmented-control" role="radiogroup" aria-label="行程节奏">
+                    <label>
+                      <input type="radio" name="pace" value="relaxed" />
+                      <span>松弛</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="pace" value="balanced" checked />
+                      <span>适中</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="pace" value="packed" />
+                      <span>紧凑</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-error-banner" id="formErrorBanner" role="alert" hidden></div>
+
+                <button class="primary-button" id="planButton" type="submit">
+                  <span class="button-copy">
+                    <span>开始规划</span>
+                    <small>生成一份可以拖动的旅行手账</small>
+                  </span>
+                  <span class="button-icon">
+                    <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                  </span>
+                </button>
+
+                <div class="form-footnote">
+                  <span id="formModeLabel"><span class="mini-dot"></span><span id="formModeText">正在检查服务</span></span>
+                  <button type="button" class="link-button" id="configLink">配置说明</button>
+                </div>
+              </form>
+            </div>
+            <p class="planner-aside">
+              <svg class="icon"><use href="#i-lock"></use></svg>
+              密钥只保存在你的服务器环境变量中，不会进入浏览器。
+            </p>
+          </aside>
+        </main>
+
+        <footer class="landing-footer">
+          <span>漫游志 ROAMLY · 把假期过成一段好故事</span>
+          <span class="footer-right">v0.1.2 <span class="footer-sep">/</span> 高德地图 · Open-Meteo · Unsplash</span>
+        </footer>
+      </section>
+
+      <!-- ============================== PLANNING ============================== -->
+      <section id="planningView" class="view planning-view" hidden>
+        <header class="planning-header">
+          <span class="brand brand-compact">
+            <span class="brand-mark"><svg class="icon"><use href="#i-compass"></use></svg></span>
+            <span class="brand-word"><strong>漫游志</strong><small>ROAMLY</small></span>
+          </span>
+          <button class="ghost-button" id="cancelPlanButton" type="button">
+            <svg class="icon"><use href="#i-x"></use></svg>
+            取消规划
+          </button>
+        </header>
+
+        <main class="planning-main">
+          <section class="planning-copy">
+            <div class="hero-kicker"><span class="kicker-line"></span>PLANNING IN PROGRESS</div>
+            <h1>正在把 <span id="planningCity">这段旅程</span><br />编成一段好故事。</h1>
+            <p class="planning-detail" id="planningDetail">先读一遍你的旅行偏好，再去找合适的景点和天气。</p>
+
+            <div class="progress-block">
+              <div class="progress-topline">
+                <span id="progressStage">正在读取旅行简报</span>
+                <strong id="progressPercent">0%</strong>
+              </div>
+              <div
+                class="progress-track"
+                id="progressTrack"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                aria-label="规划进度"
+              >
+                <span class="progress-fill" id="progressFill"></span>
+                <span class="progress-shimmer"></span>
+              </div>
+              <div class="progress-subline">
+                <span><svg class="icon"><use href="#i-sparkles"></use></svg>天气、预算和路线正在对齐</span>
+                <span id="progressElapsed">刚刚开始</span>
+              </div>
+            </div>
+
+            <ol class="planning-steps" aria-label="规划步骤">
+              <li data-step="5"><span class="step-dot"></span><span>读懂旅行偏好</span></li>
+              <li data-step="24"><span class="step-dot"></span><span>寻找在地景点</span></li>
+              <li data-step="52"><span class="step-dot"></span><span>编排每日动线</span></li>
+              <li data-step="91"><span class="step-dot"></span><span>装订旅行手账</span></li>
+            </ol>
+
+            <div class="planning-error" id="planningError" hidden>
+              <span class="planning-error-label">THE PLAN PAUSED</span>
+              <p id="planningErrorMessage">这次规划没有完成，请再试一次。</p>
+              <div class="planning-error-actions">
+                <button class="planning-retry" id="retryPlanButton" type="button">
+                  再试一次
+                  <svg class="icon"><use href="#i-refresh"></use></svg>
+                </button>
+                <button class="planning-edit" id="editPlanButton" type="button">修改需求</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="planning-side" aria-hidden="true">
+            <div class="boarding-pass">
+              <div class="pass-top">
+                <span>ROAMLY / FIELD TRIP</span>
+                <span id="passCode">NO. 000</span>
+              </div>
+              <div class="pass-destination">
+                <span class="pass-label">DESTINATION</span>
+                <strong id="passCity">杭州</strong>
+                <span class="pass-cn">一段被认真安排的假期</span>
+              </div>
+              <div class="pass-route">
+                <span>HOME</span>
+                <svg class="pass-route-line" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M1 10 C50 -2 94 20 136 6 S184 2 199 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 5" />
+                </svg>
+                <svg class="icon pass-plane"><use href="#i-plane"></use></svg>
+                <span id="passCityShort">DESTINATION</span>
+              </div>
+              <div class="pass-grid">
+                <div><span>日期</span><strong id="passDates">—</strong></div>
+                <div><span>同行</span><strong id="passTravelers">2 人</strong></div>
+                <div><span>预算</span><strong id="passBudget">¥8,000</strong></div>
+                <div><span>节奏</span><strong id="passPace">适中</strong></div>
+              </div>
+              <div class="pass-bottom">
+                <span>PREPARED WITH CARE</span>
+                <span class="pass-stamp">PLANNING</span>
+              </div>
+            </div>
+            <p class="planning-note">
+              <svg class="icon"><use href="#i-camera"></use></svg>
+              正在留一扇窗给路上的意外。
+            </p>
+          </aside>
+        </main>
+
+        <footer class="planning-footer">
+          <span>小提示：生成后所有卡片都可以拖动，排成你顺手的顺序。</span>
+          <span class="planning-quote">“先把日子空出来，风景才有地方落座。”</span>
+        </footer>
+      </section>
+
+      <!-- ============================== RESULT ============================== -->
+      <section id="resultView" class="view result-view" hidden>
+        <header class="result-header">
+          <button class="brand brand-as-button" id="backHomeButton" type="button" aria-label="返回修改需求">
+            <span class="brand-mark"><svg class="icon"><use href="#i-compass"></use></svg></span>
+            <span class="brand-word"><strong>漫游志</strong><small>ROAMLY</small></span>
+          </button>
+          <div class="result-breadcrumb">
+            <span id="resultBreadcrumbCity">目的地</span>
+            <span class="crumb-sep">/</span>
+            <span id="resultBreadcrumbDates">日期</span>
+            <span class="mode-badge" id="resultModeBadge">旅行手账</span>
+          </div>
+          <div class="result-actions">
+            <button class="icon-button" id="resetLayoutButton" type="button" title="重置窗口布局" aria-label="重置窗口布局">
+              <svg class="icon"><use href="#i-layout"></use></svg>
+            </button>
+            <details class="export-menu" id="exportMenu">
+              <summary class="secondary-button" aria-haspopup="menu">
+                <svg class="icon"><use href="#i-download"></use></svg>
+                <span>导出</span>
+                <svg class="icon chevron"><use href="#i-chevron-down"></use></svg>
+              </summary>
+              <div class="export-popover" role="menu">
+                <button type="button" data-export="pdf" role="menuitem">
+                  <span class="export-icon"><svg class="icon"><use href="#i-printer"></use></svg></span>
+                  <span><strong>PDF / 打印</strong><small>在打印窗口选择“另存为 PDF”</small></span>
+                </button>
+                <button type="button" data-export="markdown" role="menuitem">
+                  <span class="export-icon"><svg class="icon"><use href="#i-file-text"></use></svg></span>
+                  <span><strong>Markdown 行程单</strong><small>轻量、可编辑，适合分享</small></span>
+                </button>
+                <button type="button" data-export="json" role="menuitem">
+                  <span class="export-icon"><svg class="icon"><use href="#i-code"></use></svg></span>
+                  <span><strong>JSON 数据</strong><small>完整行程与预算结构</small></span>
+                </button>
+              </div>
+            </details>
+            <button class="primary-button compact-button" id="replanButton" type="button">
+              <span>重新规划</span>
+              <svg class="icon"><use href="#i-refresh"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="trip-brief">
+          <div class="brief-art" id="briefArt">
+            <img class="brief-image" id="briefImage" src="/assets/hero-landscape.svg" alt="目的地风景" />
+            <div class="brief-art-shade"></div>
+            <span class="brief-stamp" id="briefStamp">5 DAYS</span>
+            <a
+              class="photo-credit"
+              id="photoCredit"
+              href="https://unsplash.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            ></a>
+          </div>
+          <div class="brief-copy">
+            <div class="brief-eyebrow">
+              <span class="live-dot"></span>
+              <span>TRIP NOTE</span>
+              <span class="eyebrow-separator"></span>
+              <span id="briefTagline">一段被认真安排的假期</span>
+            </div>
+            <h1 class="brief-title" id="briefTitle">旅行手账</h1>
+            <p class="brief-summary" id="briefSummary"></p>
+          </div>
+          <div class="brief-facts">
+            <div class="brief-fact">
+              <span class="fact-label"><svg class="icon"><use href="#i-calendar"></use></svg>日期</span>
+              <strong id="factDates">—</strong>
+            </div>
+            <div class="brief-fact">
+              <span class="fact-label"><svg class="icon"><use href="#i-wallet"></use></svg>预计花费</span>
+              <strong id="factBudget">—</strong>
+            </div>
+            <div class="brief-fact">
+              <span class="fact-label"><svg class="icon"><use href="#i-users"></use></svg>同行</span>
+              <strong id="factTravelers">—</strong>
+            </div>
+            <div class="brief-fact">
+              <span class="fact-label"><svg class="icon"><use href="#i-compass-arrow"></use></svg>节奏</span>
+              <strong id="factPace">—</strong>
+            </div>
+          </div>
+        </section>
+
+        <div class="desk-toolbar">
+          <span class="drag-hint">
+            <svg class="icon"><use href="#i-grip"></use></svg>
+            拖动窗口标题栏，排成你的旅行桌面
+          </span>
+          <div class="toolbar-right">
+            <span class="autosave-hint" id="layoutSavedHint">布局会自动保存</span>
+            <button class="text-button" id="resetLayoutTextButton" type="button">
+              <svg class="icon"><use href="#i-layout"></use></svg>
+              回到初始布局
+            </button>
+          </div>
+        </div>
+
+        <main class="desk" id="desk" aria-label="可拖动的旅行结果工作台">
+          <div class="desk-watermark" aria-hidden="true">WANDER<br />SLOWLY</div>
+          <div class="desk-placeholder" id="deskPlaceholder">正在铺开旅行手账…</div>
+        </main>
+
+        <footer class="result-footer">
+          <span>拖一拖，找到你顺手的旅行桌面。</span>
+          <span id="resultFooterMeta">ROAMLY · v0.1.2</span>
+        </footer>
+      </section>
+    </div>
+
+    <dialog class="config-dialog" id="configDialog">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">SERVICE NOTES</span>
+          <h2>让旅程接入真实世界</h2>
+        </div>
+        <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="关闭">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <p class="dialog-lead">
+        在项目根目录的 <code>.env</code> 文件里填入密钥，然后重启服务。密钥只在后端使用，不会出现在浏览器或导出文件里。
+      </p>
+      <div class="service-list">
+        <div class="service-row" data-service-row="llm">
+          <span class="service-icon"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+          <div><strong>LLM API</strong><p>AI 行程编排 · OpenAI 兼容接口</p></div>
+          <span class="service-status">待检查</span>
+        </div>
+        <div class="service-row" data-service-row="map">
+          <span class="service-icon"><svg class="icon"><use href="#i-map"></use></svg></span>
+          <div><strong>高德地图</strong><p>景点搜索与静态地图 · Web 服务 Key</p></div>
+          <span class="service-status">待检查</span>
+        </div>
+        <div class="service-row" data-service-row="photo">
+          <span class="service-icon"><svg class="icon"><use href="#i-image"></use></svg></span>
+          <div><strong>Unsplash</strong><p>目的地封面照片 · Access Key</p></div>
+          <span class="service-status">待检查</span>
+        </div>
+      </div>
+      <div class="env-block">
+        <div class="env-block-head"><span>在 .env 中配置</span><span>3 KEYS</span></div>
+        <code>LLM_API_KEY=<i>your-llm-key</i></code>
+        <code>LLM_BASE_URL=<i>https://api.openai.com/v1</i></code>
+        <code>LLM_MODEL=<i>gpt-4.1-mini</i></code>
+        <code>AMAP_WEB_SERVICE_KEY=<i>your-amap-web-service-key</i></code>
+        <code>UNSPLASH_ACCESS_KEY=<i>your-unsplash-access-key</i></code>
+      </div>
+      <p class="dialog-note">
+        <svg class="icon"><use href="#i-info"></use></svg>
+        没填密钥也能预览：系统会自动切换到内置演示数据，流程和可拖动窗口都能完整体验。
+      </p>
+      <div class="dialog-actions">
+        <button class="primary-button compact-button" type="button" data-close-dialog>知道了</button>
+      </div>
+    </dialog>
+
+    <div class="toast-root" id="toastRoot" aria-live="polite" aria-atomic="true"></div>
+    <article class="print-report" id="printReport" aria-hidden="true"></article>
+
+    <script type="module" src="/js/app.js?v=0.1.2"></script>
+  </body>
+</html>

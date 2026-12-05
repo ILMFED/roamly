@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">远山、落日与湖边小亭</title>
+  <desc id="desc">一幅暖米色的东方旅行插画，层叠青山之间有一轮落日，湖面蜿蜒，山腰立着一座小亭。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#f7eddd"/>
+      <stop offset="0.55" stop-color="#f0e3ce"/>
+      <stop offset="1" stop-color="#e8d8c1"/>
+    </linearGradient>
+    <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e29a6f" stop-opacity=".36"/>
+      <stop offset=".55" stop-color="#e5ad7e" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#e8bc8f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="42%" cy="38%" r="65%">
+      <stop offset="0" stop-color="#f0c28f"/>
+      <stop offset=".6" stop-color="#dd9369"/>
+      <stop offset="1" stop-color="#cf7757"/>
+    </radialGradient>
+    <linearGradient id="farHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aebda5"/>
+      <stop offset="1" stop-color="#c8cdb6"/>
+    </linearGradient>
+    <linearGradient id="midHill" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#78937d"/>
+      <stop offset="1" stop-color="#5c7965"/>
+    </linearGradient>
+    <linearGradient id="foreHill" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#315443"/>
+      <stop offset="1" stop-color="#1c3e32"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dbe4d9"/>
+      <stop offset=".5" stop-color="#cbd9d2"/>
+      <stop offset="1" stop-color="#b6cbc5"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7eddd" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#f7eddd" stop-opacity=".66"/>
+      <stop offset=".62" stop-color="#f7eddd" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#f7eddd" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soften" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" seed="14" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".18"/>
+      </feComponentTransfer>
+    </filter>
+    <clipPath id="frame">
+      <rect width="1200" height="820" rx="0"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="820" fill="url(#sky)"/>
+
+    <g opacity=".5" fill="none" stroke="#c7b396" stroke-width="1">
+      <path d="M-60 128C180 82 350 132 560 96S970 60 1260 118"/>
+      <path d="M-80 172C180 120 356 174 588 134S1010 102 1270 154"/>
+      <path d="M-60 222C210 166 372 220 610 178S1010 150 1260 204"/>
+    </g>
+
+    <circle cx="848" cy="204" r="208" fill="url(#sunHalo)"/>
+    <circle cx="848" cy="204" r="112" fill="url(#sun)"/>
+    <circle cx="848" cy="204" r="126" fill="none" stroke="#e1a276" stroke-opacity=".26"/>
+
+    <path d="M-40 422 126 310l114 72 94-84 148 114 130-82 160 118 136-91 132 86 112-54v390H-40Z" fill="url(#farHill)" opacity=".55"/>
+    <path d="M-60 506 92 388l118 56 94-102 121 102 104-37 122 112 122-65 147 97 92-46 130 105v275H-60Z" fill="#8fa590" opacity=".54"/>
+    <path d="M-50 570 96 468l98 58 84-78 126 106 100-37 128 104 112-58 120 74 120-40 124 101v188H-50Z" fill="url(#midHill)" opacity=".76"/>
+
+    <path d="M-40 608C125 594 260 606 382 635c154 36 230 5 346-31 102-31 205-26 302 1 73 20 127 21 220 9v206H-40Z" fill="#e4dccb" opacity=".7"/>
+
+    <path d="M-20 641c154-8 281 18 382 58 126 50 212 15 331-20 125-36 264-30 527 26v115H-20Z" fill="url(#water)"/>
+    <path d="M395 653c37-9 78-2 118 10 77 23 116 37 184 44 69 7 141-2 209-18" fill="none" stroke="#f5eee1" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+    <path d="M440 684c82 2 134 18 197 31 64 12 119 5 181-9" fill="none" stroke="#f9f3e7" stroke-width="2.5" stroke-linecap="round" opacity=".58"/>
+
+    <path d="M-40 604c109-5 205 23 279 63 56 30 98 77 108 153H-40Z" fill="url(#foreHill)"/>
+    <path d="M1135 560c54 24 89 69 97 118 6 41-7 87-34 142h42V560Z" fill="#284b3d"/>
+    <path d="M-40 704c136 4 225 26 300 58 59 26 91 55 112 98H-40Z" fill="#17372e"/>
+
+    <g transform="translate(228 498)">
+      <path d="M0 76 42 45l43 31v39H0Z" fill="#e9ddc8" opacity=".95"/>
+      <path d="m-16 46 59-43 60 43" fill="none" stroke="#24483a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M13 116V74h31v42M58 116V74h25v42" fill="none" stroke="#24483a" stroke-width="4"/>
+      <path d="M41 2V-15" stroke="#24483a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M41-16c14-1 21 10 21 16-12 1-20-6-21-16Z" fill="#d77454"/>
+    </g>
+
+    <g fill="none" stroke="#24483a" opacity=".62">
+      <path d="M197 568c9-38 27-67 54-88M252 573c-4-28 3-54 22-79M182 582c-2-25 3-46 15-64" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g fill="#2d5140" opacity=".88">
+      <circle cx="188" cy="563" r="26"/>
+      <circle cx="220" cy="540" r="30"/>
+      <circle cx="253" cy="552" r="23"/>
+      <circle cx="154" cy="576" r="18"/>
+      <circle cx="278" cy="566" r="17"/>
+    </g>
+
+    <g fill="#1c3b30" opacity=".82">
+      <circle cx="1000" cy="598" r="22"/>
+      <circle cx="1030" cy="582" r="33"/>
+      <circle cx="1064" cy="600" r="21"/>
+      <circle cx="1094" cy="590" r="27"/>
+      <circle cx="1125" cy="610" r="18"/>
+    </g>
+
+    <g fill="none" stroke="#f5ecdd" stroke-width="3" stroke-linecap="round" opacity=".8">
+      <path d="M735 140c11-8 22-8 33 0 11-8 22-8 33 0"/>
+      <path d="M800 114c7-5 14-5 21 0 7-5 14-5 21 0" opacity=".66"/>
+      <path d="M690 172c6-4 12-4 18 0 6-4 12-4 18 0" opacity=".55"/>
+    </g>
+
+    <path d="M0 690c158-20 301 2 415 55 93 43 167 61 260 54 155-12 264-66 525-57v89H0Z" fill="url(#mist)" opacity=".35"/>
+
+    <g opacity=".38">
+      <path d="M78 731c110-19 194-11 287 25 83 32 139 43 220 38" fill="none" stroke="#f2eadb" stroke-width="1.3"/>
+      <path d="M87 751c105-16 188-8 274 23 72 26 126 36 202 32" fill="none" stroke="#f2eadb" stroke-width="1"/>
+      <path d="M841 690c91-11 188 2 328 41" fill="none" stroke="#f2eadb" stroke-width="1.2"/>
+    </g>
+
+    <rect width="1200" height="820" filter="url(#grain)" opacity=".55"/>
+  </g>
+</svg>
